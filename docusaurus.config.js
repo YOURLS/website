@@ -136,7 +136,7 @@ const config = {
       },
       algolia: {
         appId: '0OPRSQO7WN',
-        apiKey: '690f80e826ffeb1920dea258742fb626',
+        apiKey: '690f80e826ffeb1920dea258742fb626', // gitleaks:allow (public Algolia search-only key)
         indexName: 'yourls',
       },
     }),
