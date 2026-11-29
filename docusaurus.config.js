@@ -51,6 +51,20 @@ const config = {
     ],
   ],
 
+  plugins: [
+    [
+      require.resolve('./plugins/llms-txt'),
+      {
+        intro:
+          'YOURLS is a self-hosted URL shortener written in PHP with a MySQL database. ' +
+          'It provides an admin interface, click statistics, a JSON/XML/plain text API (`yourls-api.php`) ' +
+          'and a plugin system built on actions and filters (`yourls_add_action()`, `yourls_add_filter()`). ' +
+          'Plugins can also short-circuit most core functions with `shunt_*` filters.',
+        sidebarLabels: { docs: 'Documentation', dev: 'Development' },
+      },
+    ],
+  ],
+
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
