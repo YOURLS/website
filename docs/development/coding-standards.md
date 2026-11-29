@@ -64,7 +64,7 @@ Your code must reflect logical structure and be easy on the eye
 
 - Use blocks of **4 spaces** at the beginning of a line
 - Align as many things as possible where it improves readability
-- Vertically align begining of line blocks and end of blocks with opening and closing parenthesis `()`, brackets `[` and braces `{}`
+- Vertically align beginning of line blocks and end of blocks with opening and closing parenthesis `()`, brackets `[` and braces `{}`
 
 Put whitespace anywhere it will make your code _breathe_
 
