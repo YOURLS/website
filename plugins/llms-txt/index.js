@@ -100,7 +100,7 @@ module.exports = function llmsTxtPlugin(context, options = {}) {
             const title = oneLine(doc.title)
             const url = absoluteUrl(doc.permalink)
             const description = oneLine(doc.frontMatter.description)
-            index += `- [${title.replace(/[[\]]/g, '\\$&')}](${url})`
+            index += `- [${title.replace(/[\\[\]]/g, '\\$&')}](${url})`
             index += description ? `: ${description}\n` : '\n'
             const file = path.join(siteDir, doc.source.replace(/^@site\//, ''))
             const source = fs.readFileSync(file, 'utf8')
