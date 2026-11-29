@@ -1,3 +1,7 @@
+---
+description: 'The YOURLS_PRIVATE setting: private install, public install, and a private install with a separate public interface.'
+---
+
 # Private/Public
 
 In your `config.php` you have to define constant `YOURLS_PRIVATE`. It can be one of these two lines:

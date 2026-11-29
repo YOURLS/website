@@ -1,3 +1,7 @@
+---
+description: 'Append .qr to a short URL to display its QR code.'
+---
+
 # Example plugin: QRCode
 
 Add "`.qr`" to short URLs to display the shorturl's QR code.

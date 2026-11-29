@@ -1,3 +1,7 @@
+---
+description: 'Tools to debug YOURLS and plugins: YOURLS_DEBUG, running SQL queries manually, and the "all" hook to trace every action and filter.'
+---
+
 # Debugging
 
 ## `YOURLS_DEBUG`

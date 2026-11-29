@@ -1,3 +1,7 @@
+---
+description: 'Custom PHP files in user/pages/ served at a short URL, like a keyword, with access to YOURLS functions.'
+---
+
 # Pages
 
 YOURLS has a little known -- yet fancy -- feature to route users to custom content you create: **Pages**.

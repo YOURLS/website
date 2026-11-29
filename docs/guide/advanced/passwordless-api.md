@@ -1,3 +1,7 @@
+---
+description: 'Authenticate API requests with a secret signature token instead of a username and password, including time-limited tokens.'
+---
+
 # Passwordless API
 
 YOURLS allows API calls the old fashioned way, using `username` and `password` parameters (if your setup is private, obviously).
@@ -24,7 +28,7 @@ Use parameter `signature` in your API requests. Example:
 
 ## Usage of a time limited signature token
 
-You can create signature token valid for a short period only (one hour by default)
+You can create signature token valid for a short period only (12 hours by default)
 
 First, craft the time limited signature token:
 

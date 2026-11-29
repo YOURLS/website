@@ -1,3 +1,7 @@
+---
+description: 'Rewrite rules for YOURLS: the .htaccess file for Apache, HTTPS redirection, installing in a subdirectory, and an Nginx server block.'
+---
+
 # Server configuration
 
 ## Apache
@@ -139,7 +143,7 @@ server {
     fastcgi_index index.php;
 
     # MUST BE EDITED TO REFLECT YOUR CONFIGURATION
-    fastcgi_pass unix:/var/run/php/php7.2-fpm.sock;
+    fastcgi_pass unix:/var/run/php/php8.3-fpm.sock;
   }
 
 }

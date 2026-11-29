@@ -1,3 +1,7 @@
+---
+description: 'Protect plugin links and forms with nonces: yourls_nonce_url(), yourls_nonce_field(), yourls_verify_nonce() and nonce lifetime.'
+---
+
 # Security in YOURLS forms
 
 YOURLS forms and internal links make extensive use of **nonces** (a **n**umber used only **once**) to avoid being tricked into doing something you didn't want to.
@@ -58,7 +62,7 @@ Before performing the action protected by the nonce, use `yourls_verify_nonce()`
 ```php
 <?php
 // Process form to delete all URLs as requested
-function joe-plugin-delete-everything() {
+function joe_plugin_delete_everything() {
     // make sure there's a valid nonce -- if not the script will abort
     yourls_verify_nonce( 'joe-plugin-some-action' );
 
@@ -68,12 +72,13 @@ function joe-plugin-delete-everything() {
 
 ## Define custom nonce lifetime
 
-By default, nonces are valid 12 hours. From [the source](https://github.com/YOURLS/YOURLS/blob/1.8.2/includes/Config/Config.php#L192-L194):
+By default, nonces are valid 12 hours. From [the source](https://github.com/YOURLS/YOURLS/blob/1.10.6/includes/functions-auth.php#L648-L661):
 
 ```php
-// life span of a nonce in seconds
-if (!defined( 'YOURLS_NONCE_LIFE' ))
-    define( 'YOURLS_NONCE_LIFE', 43200 ); // 3600 * 12
+function yourls_get_nonce_life(): int {
+    $life = defined( 'YOURLS_NONCE_LIFE' ) ? YOURLS_NONCE_LIFE : 60 * 60 * 12; // 12 hours
+    return yourls_apply_filter( 'get_nonce_life', $life );
+}
 ```
 
 If you want to enforce a different time span, for instance an hour (3600 seconds) you can add the following to your `config.php`:

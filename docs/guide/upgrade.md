@@ -1,3 +1,7 @@
+---
+description: 'How to upgrade YOURLS to a new release without losing your config, plugins or data.'
+---
+
 # Upgrade
 
 :::tip
