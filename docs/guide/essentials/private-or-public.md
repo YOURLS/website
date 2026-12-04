@@ -1,3 +1,7 @@
+---
+description: 'The YOURLS_PRIVATE setting: private install, public install, and a private install with a separate public interface.'
+---
+
 # Private/Public
 
 In your `config.php` you have to define constant `YOURLS_PRIVATE`. It can be one of these two lines:
@@ -26,4 +30,4 @@ If you want to run your own little bitly, you want to:
 
 - set your install to **private**: `define( 'YOURLS_PRIVATE', true );`
 - install a **public interface** in the root directory. There's a sample one provided in the package (see `sample-public-front-page.txt`)
-- read the page about [Public Shortening](/docs/guide/advanced/public-shortening) for important tips and advices.
+- read the page about [Public Shortening](/docs/guide/advanced/public-shortening) for important tips and advice.

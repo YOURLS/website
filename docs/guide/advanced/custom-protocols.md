@@ -1,3 +1,7 @@
+---
+description: 'Shorten URLs with protocols other than http and https (mailto:, ftp://, ...) and allow or forbid specific protocols.'
+---
+
 # Custom protocols
 
 YOURLS can shorten URLs with non standard protocols (other than `http` or `https`).

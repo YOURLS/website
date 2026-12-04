@@ -1,3 +1,7 @@
+---
+description: 'Tools to debug YOURLS and plugins: YOURLS_DEBUG, running SQL queries manually, and the "all" hook to trace every action and filter.'
+---
+
 # Debugging
 
 ## `YOURLS_DEBUG`
@@ -47,7 +51,7 @@ function ozh_superdebug(...$args) {
 
 **Note**: If you want to trace filters and actions using the same function, you'll need as above to use a different priority so the second `yourls_add_**` doesn't overwrite the first one.
 
-A slighly less verbose and more usable plugin:
+A slightly less verbose and more usable plugin:
 
 ```php
 

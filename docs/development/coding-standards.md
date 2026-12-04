@@ -1,3 +1,7 @@
+---
+description: 'Rules for YOURLS core and plugin code: snake_case naming, braces, 4 space indentation, comments, whitespace and PHP tags.'
+---
+
 # Coding standards
 
 ## #1 Rules Or Die
@@ -60,14 +64,14 @@ Your code must reflect logical structure and be easy on the eye
 
 - Use blocks of **4 spaces** at the beginning of a line
 - Align as many things as possible where it improves readability
-- Vertically align begining of line blocks and end of blocks with opening and closing parenthesis `()`, brackets `[` and braces `{}`
+- Vertically align beginning of line blocks and end of blocks with opening and closing parenthesis `()`, brackets `[` and braces `{}`
 
 Put whitespace anywhere it will make your code _breathe_
 
 ```php
 <?php
 // if, elseif, foreach, for and switch blocks
-foreach( $array as $key => $value } { ...
+foreach( $array as $key => $value ) { ...
 
 // define a function
 function do_stuff( $param1= 'foo', $param2 = 'bar' ) { ...

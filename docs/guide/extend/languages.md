@@ -1,3 +1,7 @@
+---
+description: 'How to install a YOURLS translation and how to translate YOURLS into a new language.'
+---
+
 # Languages
 
 YOURLS supports localization: this means if a language file for YOURLS in available in your language, YOURLS will speak your language!

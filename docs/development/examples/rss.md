@@ -1,3 +1,7 @@
+---
+description: 'An RSS feed of the 20 most recently added short URLs.'
+---
+
 # Example script: RSS
 
 This script will list the 20 latest links added, in an RSS fashion.

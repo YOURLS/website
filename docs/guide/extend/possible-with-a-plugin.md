@@ -1,3 +1,7 @@
+---
+description: 'Why many feature requests are closed as "plugin domain", and how to find or commission a plugin instead.'
+---
+
 # Possible with a plugin
 
 Not all feature requests can be implemented. Why?
@@ -26,7 +30,7 @@ Head to [github.com/YOURLS/awesome](https://github.com/YOURLS/awesome) to check 
 
 If you can't code yourself and want a feature implemented, you need to find a plugin coder.
 
-An option is to head towards freelancer sites (getacoder.com, elance.com, etc.) and post your project. You should get very affordable quotes.
+An option is to head towards freelancer sites and post your project. You should get very affordable quotes.
 
 Another option, that includes quality, full YOURLS code knowledge and future-proof coding, is to ask me (Ozh, contact me offsite by mail, ozh at ozh dot org) for a quote. Depending on the project and my free time, I may be able to help you.
 

@@ -1,3 +1,7 @@
+---
+description: 'How to query the YOURLS database: prefer wrapper functions, use the YDB object returned by yourls_get_db() with bound placeholders, and upgrade pre-1.7.3 code.'
+---
+
 # Database queries
 
 This guide covers the proper way to query the database of a YOURLS setup.
@@ -14,10 +18,12 @@ If your use case isn't covered by a wrapper core function, you may need to query
 
 ```php
 function my_plugin_get_stuff_from_database() {
-    $stuff = yourls_get_db('some context')->some_SQL_method('some SQL query'); // details below
+    $stuff = yourls_get_db('read-my_plugin_stuff')->some_SQL_method('some SQL query'); // details below
     ...
 }
 ```
+
+The context passed to `yourls_get_db()` must be `read-` or `write-` followed by a lowercase description with underscores (eg `read-fetch_keyword`, `write-insert_link_in_db`). A missing or malformed context raises a PHP notice.
 
 **Don't hardcode table names.** To make sure your code is compatible with any YOURLS setup, don't hardcode table names (eg `yourls_url`) but use instead the user defined constants:
 
@@ -36,7 +42,7 @@ Example:
 ```php
 $table = YOURLS_DB_TABLE_URL;
 $sql   = "SELECT * FROM `$table` WHERE `keyword` = :keyword"; // notice the ":keyword" placeholder
-$binds = array('keyword', $some_keyword);
+$binds = array('keyword' => $some_keyword);
 $infos = yourls_get_db('read-some_info')->fetchObject($sql, $binds);
 ```
 
@@ -57,6 +63,7 @@ The available methods are:
 
 - `$ydb->fetchAll($sql, $binds)`: returns an array containing all of the result set rows
 - `$ydb->fetchAssoc($sql, $binds)`: returns an associative array of all rows where the key is the first column
+- `$ydb->fetchCol($sql, $binds)`: returns an array of the first column of all rows
 - `$ydb->fetchGroup($sql, $binds)`: like fetchAssoc() except that the values aren't wrapped in arrays
 - `$ydb->fetchObject($sql, $binds)`: returns the first row as an object
 - `$ydb->fetchObjects($sql, $binds)`: returns an array of objects
@@ -88,7 +95,7 @@ The methods were:
 - `$ydb->get_results($query)`: get multiple rows
 - `$ydb->query($query)`: run a query and get the number of affected rows
 
-For compatibility reasons, those deprecated methods still work in YOURLS 1.7.3+ but they now send a deprecation notice when debug mode is on (as it should be if you are coding).
+These methods were deprecated in YOURLS 1.7.3 and removed in YOURLS 1.9. Code still using them will fail with a fatal error and must be updated as shown below.
 
 ## Upgrade your code for 1.7.3
 
@@ -109,9 +116,9 @@ From 1.7.3 this same code would now be:
 ```php
 $table = YOURLS_DB_TABLE_URL;
 $keyword = [ ... somedata coming from somewhere ... ];
-$sql = "SELECT `url` FROM $table WHERE `keyword` = :keyword"; // SQL query with only hardcoded parameters
+$sql = "SELECT `url` FROM `$table` WHERE `keyword` = :keyword"; // SQL query with only hardcoded parameters
 $binds = array('keyword' => $keyword); // array of parameter key => parameter value
-$url = $ydb->fetchValue($sql, $binds);
+$url = yourls_get_db('read-get_url')->fetchValue($sql, $binds);
 ```
 
 The schema now is: don't bother escaping arbitrary content, be it a string, an array or whatever, bind it and let the engine do the magic.

@@ -1,3 +1,7 @@
+---
+description: 'Optional files in user/ that customize YOURLS: pages, DB error and maintenance pages, favicon, always-on plugin and custom DB layer.'
+---
+
 # Special files
 
 YOURLS support a number of _special user files_ to further customize some internal behaviors.

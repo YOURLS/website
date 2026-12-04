@@ -1,3 +1,7 @@
+---
+description: 'Checklist before reporting a problem: config, plugins, debug mode, latest release, rewrite rules, server logs and browser tools.'
+---
+
 # First steps
 
 Facing a problem? Something isn't working as expected? Before submitting a new issue, take your time and follow these few steps.
@@ -42,7 +46,7 @@ If you don't know where the error log is, you can look for the `ErrorLog` direct
 
 If the error is produced on the client-side (_ie_ the page is generated fine, but when you try to interact with it, something wrong happens), hunt for JavaScript errors in Ajax requests.
 
-Depending on your browser, this can be done with the Firebug extension in Firefox, with Chrome DevTools, ... You'll find plenty of guides explaining how to do so (_eg_ [how to debug Ajax chrome](https://www.google.com/search?q=how+to+debug+ajax+chrome))
+Depending on your browser, this can be done with Firefox Developer Tools, Chrome DevTools, ... You'll find plenty of guides explaining how to do so (_eg_ [how to debug Ajax chrome](https://www.google.com/search?q=how+to+debug+ajax+chrome))
 
 ## STFW after you have RTFM
 

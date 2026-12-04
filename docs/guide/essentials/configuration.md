@@ -1,3 +1,7 @@
+---
+description: 'Reference of the settings in user/config.php: database credentials, site URL, private mode, users and passwords, short URL character set and optional flags.'
+---
+
 # Configuration
 
 This page details how you are supposed to edit your `user/config.php` (with a raw text editor such as Notepad)
@@ -22,7 +26,7 @@ define( 'YOURLS_DB_PASS', 'MySeCreTPaSsW0rd' );
 
 ### `YOURLS_DB_NAME`
 
-The database name. Example:
+The database name. Use lowercase letters, digits and underscores only. Example:
 
 ```php
 define( 'YOURLS_DB_NAME', 'yourls' );
@@ -30,7 +34,7 @@ define( 'YOURLS_DB_NAME', 'yourls' );
 
 ### `YOURLS_DB_HOST`
 
-Database host. Example:
+Database host. If your database uses a non standard port, add it after a colon, eg `'localhost:9999'`. Example:
 
 ```php
 define( 'YOURLS_DB_HOST', 'localhost' );
@@ -38,7 +42,7 @@ define( 'YOURLS_DB_HOST', 'localhost' );
 
 ### `YOURLS_DB_PREFIX`
 
-The name prefix for all the tables YOURLS will need.Example:
+The name prefix for all the tables YOURLS will need. Use lowercase letters, digits and underscores only. Example:
 
 ```php
 define( 'YOURLS_DB_PREFIX', 'yourls_' );
@@ -52,6 +56,16 @@ Your (hopefully short) domain URL, no trailing slash, lowercase. If you pick the
 
 ```php
 define( 'YOURLS_SITE', 'https://your-own-domain-here.com' );
+```
+
+### `YOURLS_LANG`
+
+The language of the admin interface. Leave empty for the default English, or use a locale such as `fr_FR` if the matching `.mo` translation file is installed in `user/languages/`. See [Languages](/docs/guide/extend/languages).
+
+Example:
+
+```php
+define( 'YOURLS_LANG', '' );
 ```
 
 ### `YOURLS_PRIVATE`
@@ -81,7 +95,9 @@ define( 'YOURLS_UNIQUE_URLS', true );
 
 A random secret hash used to encrypt cookies. You don't have to remember it, make it long and complicated. Hint: generate a unique one at [yourls.org/cookie](https://yourls.org/cookie)
 
-Example:
+YOURLS refuses to run if this key is empty, left to the value of `config-sample.php`, or set to the example value this page used to show. Never copy a key published somewhere.
+
+Example (generate your own, don't copy this one):
 
 ```php
 define( 'YOURLS_COOKIEKEY', 'qQ4KhL_pu|s@Zm7n#%:b^{A[vhm' );
@@ -117,10 +133,30 @@ A list of reserved keywords that won't be used as short URLs. Define here negati
 Example:
 
 ```php
-'porn', 'faggot', 'sex', 'nigger', 'fuck', 'cunt', 'dick'
+$yourls_reserved_URL = [
+    'porn',
+    'faggot',
+    'sex',
+    'nigger',
+    'fuck',
+    'cunt',
+    'dick',
+];
+```
+
+### `YOURLS_DEBUG`
+
+Debug mode, to output some internal information. Keep it `false` on a live site, enable it when coding or before submitting a new issue. See [Debugging](/docs/development/debugging).
+
+Example:
+
+```php
+define( 'YOURLS_DEBUG', false );
 ```
 
 ## Optional settings
+
+The following settings are not in `config-sample.php`. Add them to your `config.php` only if you need to change the default behavior.
 
 ### `YOURLS_PRIVATE_INFOS`
 

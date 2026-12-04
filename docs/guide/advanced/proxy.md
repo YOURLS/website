@@ -1,3 +1,7 @@
+---
+description: 'Run YOURLS behind a proxy: YOURLS_PROXY settings, proxy authentication, bypassed hosts, and trusted proxies for client IP detection.'
+---
+
 # Proxy
 
 YOURLS features proxy support, meaning that you can install it behind a firewall or a proxy, and hopefully use it without any limitation.

@@ -1,3 +1,7 @@
+---
+description: 'Must-do measures when anyone can shorten URLs on your install: public interface, public API, spam, allowed protocols and performance.'
+---
+
 # Public shortening
 
 Tips and must-do things if you run a public shortening interface.
