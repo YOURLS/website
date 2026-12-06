@@ -1,4 +1,5 @@
 ---
+description: 'What YOURLS is, its main features, and the server requirements: Apache 2.4 with mod_rewrite or Nginx, PHP 8.1+, MySQL 5.5+ or MariaDB 10.0+.'
 slug: /
 ---
 
@@ -22,7 +23,7 @@ To get started with YOURLS, you need to ensure that your server and client meet 
 
 ### Server Requirements
 
-- **Web Server**: YOURLS requires Apache (httpd) version **2.4** or greater, with the **`mod_rewrite`** module enabled.
+- **Web Server**: Apache (httpd) version **2.4** or greater with the **`mod_rewrite`** module enabled, or Nginx. See [Server configuration](/docs/guide/server-configuration).
 - **PHP**: PHP version **8.1** or greater is required for YOURLS to function correctly.
   - If you plan on utilizing the YOURLS API, make sure the PHP [cURL](https://www.php.net/curl) extension is enabled.
 - **Database**: YOURLS supports either MySQL (version **5.5** or greater) or MariaDB (version **10.0** or greater) for storing link data.

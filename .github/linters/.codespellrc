@@ -1,0 +1,3 @@
+[codespell]
+# RTFM joke in docs/guide/troubleshooting/first-steps.md: **M**anual, **S**earch
+ignore-regex = .*\*\*R\*\*ead \*\*T\*\*he .*

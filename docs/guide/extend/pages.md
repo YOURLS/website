@@ -1,3 +1,7 @@
+---
+description: 'Custom PHP files in user/pages/ served at a short URL, like a keyword, with access to YOURLS functions.'
+---
+
 # Pages
 
 YOURLS has a little known -- yet fancy -- feature to route users to custom content you create: **Pages**.
@@ -75,26 +79,6 @@ foreach($stats['links'] as $url) {
             $url['shorturl'],
             basename($url['shorturl']),
             yourls_trim_long_string($url['title'])
-        );
-}
-?>
-</ul>
-
-<p>The 5 most active short URLs during the last 24 hours were:</p>
-<ul>
-<?php
-$sql = sprintf("SELECT shorturl, count(*) as total FROM %s
-                WHERE (TIMESTAMPDIFF( DAY, SUBSTRING_INDEX( click_time, ' ', 1 ), CURDATE() ) < 1 )
-                GROUP BY shorturl
-                ORDER BY total DESC LIMIT 5",
-    YOURLS_DB_TABLE_LOG);
-global $ydb;
-$results = $ydb->fetchObjects($sql);
-foreach($results as $url) {
-    printf('<li><a href="%s">%s</a>: %s clicks</li>',
-            yourls_link($url->shorturl),
-            $url->shorturl,
-            yourls_number_format_i18n($url->total)
         );
 }
 ?>

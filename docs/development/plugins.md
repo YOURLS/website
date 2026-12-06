@@ -1,3 +1,7 @@
+---
+description: 'Plugin developer guide: plugin file structure and header, actions and filters, admin pages, a complete first plugin, and uninstall scripts.'
+---
+
 # Plugins
 
 YOURLS features a plugin architecture and API. Plugins are additional PHP scripts that extend the functionalities or features of YOURLS. The core of YOURLS is designed to be as light as possible and avoid bloat (implementing functions not everybody needs) and to allow for easy customization.
@@ -274,11 +278,9 @@ if( !defined( 'YOURLS_UNINSTALL_PLUGIN' ) ) die();
 // delete custom option
 yourls_delete_option('joe_plugin');
 
-// delete custom table
-$table  = 'JOE_CUSTOM_TABLE';
-$sql    = "DROP TABLE IF EXISTS :table";
-$binds  = array('table' => $table);
-$update = yourls_get_db()->fetchAffected($sql, $binds);
+// delete custom table (a table name cannot be a bound placeholder, so it is hardcoded)
+$table  = YOURLS_DB_PREFIX . 'joe_custom_table';
+$update = yourls_get_db('write-joe_plugin_uninstall')->fetchAffected("DROP TABLE IF EXISTS `$table`");
 
 // delete specific files,
 // ping plugin's mothership to tell about uninstalling,

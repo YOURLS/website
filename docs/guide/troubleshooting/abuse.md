@@ -1,3 +1,7 @@
+---
+description: 'How to fight spam links shortened on your install, from basic security settings to custom counter measures.'
+---
+
 # Abuse
 
 Getting spam links shortened and added in your YOURLS install? Read this.

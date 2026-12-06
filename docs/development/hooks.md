@@ -1,3 +1,7 @@
+---
+description: 'Every way to attach a callback to a YOURLS hook with yourls_add_filter() and yourls_add_action(): function names, closures, static and instance methods.'
+---
+
 # Hooks
 
 This guide is for coders who have already gone through the basics of the [Plugins](/docs/development/plugins) API. It lists all the possible ways to hook your custom functions into actions and events.
@@ -37,21 +41,9 @@ var_dump( say_hello( "ozh" ) );
 // string 'hello ozh!!!' (length=12)
 ```
 
-### `yourls_add_filter('filter', create_function(...));`
-
-You don't necessarily have to define your custom function, and can use an anonymous function inline with PHP function [create_function()](https://php.net/create_function) (Note: DEPRECATED as of PHP 7.2.0)
-
-The following example will return `false` to any hooked filters:
-
-```php
-yourls_add_filter( 'some_filter', create_function( '', 'return false;' ) );
-```
-
-While very possible and a completely valid PHP syntax, **we don't encourage this**: this is not very readable, hard to debug when the anonymous function is not trivial, inefficient performance and memory wise, and deprecated in PHP 7.2
-
 ### `yourls_add_filter('filter', function(){...});`
 
-A more elegant and readable way to use anonymous functions is to use [closures](https://php.net/manual/en/functions.anonymous.php).
+An elegant and readable way to use anonymous functions is to use [closures](https://php.net/manual/en/functions.anonymous.php).
 
 Full example:
 
@@ -64,7 +56,7 @@ function say_hello( $name ) {
 var_dump( say_hello( "ozh" ) );
 // string 'hello ozh' (length=9)
 
-yourls_add_filter( 'hello', function( $in ) { return "well $in and have a good day"; } );
+yourls_add_filter( 'hello', function( $in ) { return "well hello $in and have a good day"; } );
 
 // Now filtered result
 var_dump( say_hello( "ozh" ) );

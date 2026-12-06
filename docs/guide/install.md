@@ -1,3 +1,7 @@
+---
+description: 'Step by step manual installation of YOURLS: download, create user/config.php, upload, create the database and run the installer.'
+---
+
 # Installation
 
 Installing and updating YOURLS is a simple task.

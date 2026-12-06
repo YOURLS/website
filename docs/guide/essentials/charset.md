@@ -1,3 +1,7 @@
+---
+description: 'The YOURLS_URL_CONVERT setting (36 or 62) that defines which characters short URL keywords can use.'
+---
+
 # Character set
 
 In `user/config.php` the setting `YOURLS_URL_CONVERT` defines what characters short URLs will use.

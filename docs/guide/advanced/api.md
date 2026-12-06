@@ -1,3 +1,7 @@
+---
+description: 'The yourls-api.php API: built-in actions (shorturl, expand, url-stats, stats, db-stats, version), parameters, output formats, authentication, and request examples in JavaScript and PHP.'
+---
+
 # API
 
 YOURLS comes with an API wrapper, `yourls-api.php` at the root of your install.
@@ -27,21 +31,27 @@ The built-in API parameters are:
     - the `url` to shorten
     - optional `keyword` for custom short URLs
     - optional `title` to override YOURLS' auto-fetch
-    - `output` format: one of `jsonp`, `json`, `xml`, or `simple`
+    - `format`: one of `jsonp`, `json`, `xml`, or `simple`
   - `expand` action: Get long URL of a shorturl.
     - the `shorturl` to expand (can be either `abc` or `https://sho.rt/abc`)
-    - `output` format: one of `jsonp`, `json`, `xml`, or `simple`
+    - `format`: one of `jsonp`, `json`, `xml`, or `simple`
   - `url-stats` action: Get stats about one short URL.
     - the `shorturl` for which to get stats (can be either `abc` or `https://sho.rt/abc`)
-    - `output` format: one of `jsonp`, `json`, or `xml`
+    - `format`: one of `jsonp`, `json`, or `xml`
   - `stats` action: Get stats about your links.
     - the `filter`: one of `top`, `bottom` , `rand`, or `last`
     - the `limit` (maximum number of links to return)
-    - `output` format: one of `jsonp`, `json`, or `xml`
+    - optional `start` (offset of the first link to return, for pagination)
+    - `format`: one of `jsonp`, `json`, or `xml`
   - `db-stats` action: Get global link and click counts.
-    - `output` format: one of `jsonp`, `json`, or `xml`
+    - `format`: one of `jsonp`, `json`, or `xml`
   - `version` action: Get YOURLS version.
-    - `output` format: one of `jsonp`, `json`, `xml`, or `simple`
+    - optional `db` set to `1` to also get the database schema version
+    - `format`: one of `jsonp`, `json`, `xml`, or `simple`
+
+The `format` parameter defaults to `xml` when omitted. With `jsonp`, pass the name of your JavaScript function in a `callback` (or `jsonp`) parameter.
+
+When the `shorturl` action is given a long URL that already exists and your setup only allows one short URL per long URL (see `YOURLS_UNIQUE_URLS` in [Configuration](/docs/guide/essentials/configuration)), the response has `status` set to `fail`, `statusCode` set to `409` and contains the existing `shorturl`.
 
 ## Examples
 
@@ -82,7 +92,7 @@ var response = $.get(
   "status": "success",
   "message": "https:\/\/ozh.org added to database",
   "title": "Ozh RICHARD \u00ab ozh.org",
-  "shorturl": "https:\/\/sho.rt\/1f",
+  "shorturl": "https:\/\/sho.rt\/ozh",
   "statusCode": "200"
 }
 ```
@@ -127,6 +137,7 @@ echo $data->longurl;
     <keyword>ozh</keyword>
     <shorturl>https://sho.rt/ozh</shorturl>
     <longurl>https://ozh.org/</longurl>
+    <title>Ozh RICHARD « ozh.org</title>
     <message>success</message>
     <statusCode>200</statusCode>
 </result>

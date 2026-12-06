@@ -1,3 +1,7 @@
+---
+description: 'How to declare users and passwords in config.php, how YOURLS auto-encrypts them, and how to fix related errors.'
+---
+
 # Credentials
 
 **How to use encrypted passwords in your config file.**
@@ -39,8 +43,8 @@ undecipherable hashes. If you check now your `config.php`, you should see someth
 ```php
 <?php
 $yourls_user_passwords = array(
-    'joe' => 'phpass:!2a!08!gRCCvpvK22BgiNzN9q9fXOnjCXqQoZP/P0wydAj7bB2',
-    'api' => 'phpass:!2a!08!m4IbkpuC0jjDIab7yRvjXeljjvcOJTASFL5nagml1Dm',
+    'joe' => 'phpass:!2y!10!Fk3Bq7qXHcZvDnKQZbD1eOq7pI2y3yA6t0uW2YJm9kV8xQ0dC4o2G' /* Password encrypted by YOURLS */ ,
+    'api' => 'phpass:!2y!10!0bTz8vYkN6ZR1sLw3eH5aOmX7cQ9dF2gJ4uK6iB8nV1yZ3rT5sW7C' /* Password encrypted by YOURLS */ ,
     // etc.
 );
 ```
@@ -49,7 +53,7 @@ User will still log in using `joe` as a username and `MyPassword` as a password,
 down anywhere in the config file.
 
 :::tip Nerd note:
-We're using PHP's default password hashing algorithm, Blowfish as of writing, an industry standard strong one-way hashing algorithm.
+We're using PHP's `password_hash()` with PHP's default password hashing algorithm, an industry standard strong one-way hashing algorithm.
 This will hash your passwords so tight even the NSA will never be able to find out.
 :::
 

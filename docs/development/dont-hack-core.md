@@ -1,3 +1,7 @@
+---
+description: 'Why you must not modify YOURLS core files, and how to use plugins and hooks to customize YOURLS instead.'
+---
+
 # Don't hack core
 
 ## Why you MUST NOT alter core files

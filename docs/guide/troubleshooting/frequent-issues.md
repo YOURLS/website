@@ -1,3 +1,7 @@
+---
+description: 'Fixes for common problems: 404 instead of redirection, endless spinning icon, missing share links.'
+---
+
 # Frequent issues
 
 ## 404 instead of redirection
@@ -19,7 +23,7 @@ You've installed YOURLS, everything went fine and looks functional. However, whe
 
 ### Problem
 
-The Ajax script loads a URL like: `https://sho.rt/admin/index_ajax.php?mode=add&url=https://longurl.com/&keyword=123`
+The Ajax script loads a URL like: `https://sho.rt/admin/admin-ajax.php?action=add&url=https://longurl.com/&keyword=123` (plus a nonce parameter)
 
 If that URL returns anything but a well formed result, then the Ajax script dies.
 

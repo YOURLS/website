@@ -1,3 +1,7 @@
+---
+description: 'Overview of YOURLS plugins for site owners: core plugins, where to find more, and how to get a plugin listed on YOURLS/awesome.'
+---
+
 # Plugins
 
 YOURLS has a powerful plugin API that allows to implement custom features and behaviors.
